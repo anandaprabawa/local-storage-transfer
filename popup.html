@@ -1,34 +1,71 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="stylesheet" href="styles.css" />
+    <title>Local Storage Transfer</title>
   </head>
   <body>
-    <h1 class="title">Local Storage Transfer</h1>
+    <header class="header">
+      <div class="mark" aria-hidden="true"><span></span><span></span></div>
+      <div>
+        <h1>Local Storage Transfer</h1>
+        <p>Copy every local storage item between open tabs.</p>
+      </div>
+    </header>
 
-    <p class="rules">Transfer local storage key/value pairs between tabs.</p>
+    <main>
+      <section class="field-group" data-picker="from">
+        <div class="field-heading">
+          <label id="from-label">Copy from</label>
+          <span class="step">Source</span>
+        </div>
+        <input type="hidden" name="from" id="from" />
+        <button class="picker-trigger" type="button" aria-labelledby="from-label from-value" aria-haspopup="listbox" aria-expanded="false">
+          <span class="placeholder" id="from-value">Choose a source tab</span>
+          <span class="chevron" aria-hidden="true"></span>
+        </button>
+        <div class="picker-panel" hidden>
+          <div class="search-wrap">
+            <span class="search-icon" aria-hidden="true"></span>
+            <input class="tab-search" type="search" placeholder="Search title or URL" aria-label="Search source tabs" />
+          </div>
+          <div class="tab-list" role="listbox" aria-labelledby="from-label"></div>
+          <p class="empty-state" hidden>No matching tabs</p>
+        </div>
+        <p class="error" role="alert">Choose a source tab.</p>
+      </section>
 
-    <div class="field-group">
-      <label for="from">From</label>
-      <select name="from" id="from">
-        <option value="" disabled selected>Choose tab</option>
-      </select>
-      <p class="error">Field is invalid!</p>
-    </div>
+      <div class="route" aria-hidden="true"><span></span></div>
 
-    <div class="field-group">
-      <label for="to">To</label>
-      <select name="to" id="to">
-        <option value="" disabled selected>Choose tab</option>
-      </select>
-      <p class="error">Field is invalid!</p>
-    </div>
+      <section class="field-group" data-picker="to">
+        <div class="field-heading">
+          <label id="to-label">Copy to</label>
+          <span class="step">Destination</span>
+        </div>
+        <input type="hidden" name="to" id="to" />
+        <button class="picker-trigger" type="button" aria-labelledby="to-label to-value" aria-haspopup="listbox" aria-expanded="false">
+          <span class="placeholder" id="to-value">Choose a destination tab</span>
+          <span class="chevron" aria-hidden="true"></span>
+        </button>
+        <div class="picker-panel" hidden>
+          <div class="search-wrap">
+            <span class="search-icon" aria-hidden="true"></span>
+            <input class="tab-search" type="search" placeholder="Search title or URL" aria-label="Search destination tabs" />
+          </div>
+          <div class="tab-list" role="listbox" aria-labelledby="to-label"></div>
+          <p class="empty-state" hidden>No matching tabs</p>
+        </div>
+        <p class="error" role="alert">Choose a destination tab.</p>
+      </section>
 
-    <div class="actions">
-      <button id="transfer">Transfer</button>
-    </div>
+      <button id="transfer" class="transfer" type="button">
+        Transfer storage
+      </button>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </main>
 
-    <script src="popup-helper.js"></script>
     <script src="popup.js"></script>
   </body>
 </html>
