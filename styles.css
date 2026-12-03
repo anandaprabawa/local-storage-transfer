@@ -15,7 +15,6 @@
 
 body {
   width: 390px;
-  min-height: 440px;
   margin: 0;
   color: var(--ink);
   background: var(--surface);
